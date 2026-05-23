@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>SOS-CH</title>
+
+  <!-- Bibliothèque de carte OpenLayers -->
+  <script src="https://cdn.jsdelivr.net/npm/ol@v10.9.0/dist/ol.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v10.9.0/ol.css">
+
+  <!-- Bibliothèque pour les conversions de coordonnées -->
+  <script src="https://cdn.jsdelivr.net/npm/proj4@2.12.1/dist/proj4.js"></script>
+
+  <!-- Notre feuille de style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- En-tête avec les logos et le titre -->
+  <header>
+    <img src="Logo.png" alt="Logo SOS-CH">
+    <div class="titre">
+      <h1>SOS-CH</h1>
+      <p>Cliquez sur la carte pour trouver le service d'urgence le plus proche</p>
+    </div>
+    <img src="HEIG-VD_logotype_rouge-rvb.png" alt="Logo HEIG-VD">
+  </header>
+
+  <!-- Conteneur principal de la carte -->
+  <div id="map">
+
+    <!-- Panneau d'information d'un point d'intérêt (caché par défaut) -->
+    <div id="panneau-poi">
+      <div id="panneau-poi-header">
+        <div>
+          <div id="poi-type"></div>
+          <div id="poi-nom"></div>
+        </div>
+        <button id="poi-fermer">×</button>
+      </div>
+      <div id="panneau-poi-corps"></div>
+    </div>
+
+    <!-- Panneau des résultats d'itinéraire (caché par défaut) -->
+    <div id="panneau-resultats">
+      <div id="resultats-header">
+        <span>Itinéraires calculés</span>
+        <button id="resultats-fermer">×</button>
+      </div>
+
+      <div class="ligne-resultat" id="ligne-rouge">
+        <div class="service-nom">
+          <span class="point-couleur" style="background:#e02424;"></span>
+          Pompiers
+        </div>
+        <div class="service-temps" id="temps-rouge">—</div>
+      </div>
+
+      <div class="ligne-resultat" id="ligne-bleue">
+        <div class="service-nom">
+          <span class="point-couleur" style="background:#1a56db;"></span>
+          Police
+        </div>
+        <div class="service-temps" id="temps-bleu">—</div>
+      </div>
+
+      <div class="ligne-resultat" id="ligne-verte">
+        <div class="service-nom">
+          <span class="point-couleur" style="background:#057a55;"></span>
+          Hôpital
+        </div>
+        <div class="service-temps" id="temps-vert">—</div>
+      </div>
+
+      <div id="resultats-footer">Cliquez ailleurs pour un autre point</div>
+    </div>
+
+    <!-- Barre d'outils: cases à cocher et bouton effacer -->
+    <div id="barre-outils">
+      <label>
+        <input type="checkbox" class="case-service" data-couleur="rouge" checked>
+        <span class="point-couleur" style="background:#e02424;"></span>
+        Pompiers
+      </label>
+      <label>
+        <input type="checkbox" class="case-service" data-couleur="bleu" checked>
+        <span class="point-couleur" style="background:#1a56db;"></span>
+        Police
+      </label>
+      <label>
+        <input type="checkbox" class="case-service" data-couleur="vert" checked>
+        <span class="point-couleur" style="background:#057a55;"></span>
+        Hôpital
+      </label>
+      <button id="btn-effacer">Effacer</button>
+    </div>
+
+    <!-- Légende en bas à gauche -->
+    <div id="legende">
+      <div class="legende-item">
+        <span class="point-couleur" style="background:#e02424;"></span>
+        Caserne de pompiers
+      </div>
+      <div class="legende-item">
+        <span class="point-couleur" style="background:#1a56db;"></span>
+        Poste de police
+      </div>
+      <div class="legende-item">
+        <span class="point-couleur" style="background:#057a55;"></span>
+        Hôpital
+      </div>
+    </div>
+
+    <!-- Crédits auteurs -->
+    <div id="credits">
+      Reto Lazzeri, Matthias Renaud &amp; Florian Zaccomer
+    </div>
+
+  </div><!-- fin #map -->
+
+  <!-- Notre script principal -->
+  <script src="script.js"></script>
+</body>
+</html>

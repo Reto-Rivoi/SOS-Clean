@@ -1,0 +1,323 @@
+/* ================================================
+   SOS-CH — Feuille de style
+   Projet WebGIS — HEIG-VD
+   ================================================ */
+
+/* Réinitialisation de base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+/* ── En-tête ── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  border-bottom: 1px solid #ddd;
+  background: white;
+}
+
+header img {
+  width: 90px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.titre {
+  text-align: center;
+}
+
+.titre h1 {
+  font-size: 20px;
+  color: #222;
+}
+
+.titre p {
+  font-size: 13px;
+  color: #666;
+}
+
+/* ── Carte ── */
+#map {
+  /* La carte prend tout l'espace restant sous l'en-tête */
+  width: 100%;
+  height: calc(100vh - 92px);
+  position: relative;
+  cursor: crosshair;
+}
+
+/* ── Panneau d'information d'un POI ── */
+/* Ce panneau apparaît quand on clique sur un point d'intérêt */
+#panneau-poi {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 260px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  display: none; /* caché par défaut, affiché par le JS */
+  z-index: 1000;
+}
+
+#panneau-poi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eee;
+}
+
+#poi-type {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 2px;
+}
+
+#poi-nom {
+  font-size: 14px;
+  font-weight: bold;
+  color: #111;
+}
+
+#poi-fermer {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+#poi-fermer:hover {
+  color: #333;
+}
+
+#panneau-poi-corps {
+  padding: 10px 14px;
+  max-height: 250px;
+  overflow-y: auto;
+  font-size: 13px;
+  color: #444;
+}
+
+/* Tableau des propriétés du POI */
+#panneau-poi-corps table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#panneau-poi-corps td {
+  padding: 3px 0;
+  vertical-align: top;
+}
+
+#panneau-poi-corps td:first-child {
+  color: #999;
+  padding-right: 8px;
+  white-space: nowrap;
+}
+
+/* ── Panneau des résultats d'itinéraire ── */
+/* Apparaît à droite quand les calculs sont terminés */
+#panneau-resultats {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 260px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  display: none; /* caché par défaut */
+  z-index: 1000;
+}
+
+#resultats-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eee;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+#resultats-fermer {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+#resultats-fermer:hover {
+  color: #333;
+}
+
+/* Chaque ligne du panneau (une par service d'urgence) */
+.ligne-resultat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ligne-resultat:last-of-type {
+  border-bottom: none;
+}
+
+.service-nom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.service-temps {
+  font-size: 13px;
+  font-weight: bold;
+  text-align: right;
+  color: #111;
+}
+
+.service-temps small {
+  font-weight: normal;
+  color: #666;
+}
+
+.service-temps .nom-etablissement {
+  font-size: 11px;
+  font-weight: normal;
+  color: #999;
+  display: block;
+}
+
+.en-calcul {
+  color: #bbb;
+  font-style: italic;
+  font-size: 12px;
+}
+
+.erreur {
+  color: #e02424;
+  font-size: 11px;
+}
+
+#resultats-footer {
+  padding: 8px 14px;
+  font-size: 11px;
+  color: #aaa;
+  font-style: italic;
+  text-align: center;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* ── Barre d'outils (cases à cocher + bouton effacer) ── */
+#barre-outils {
+  position: absolute;
+  top: 10px;
+  /* On la centre horizontalement */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  padding: 8px 14px;
+  z-index: 1000;
+  font-size: 13px;
+}
+
+#barre-outils label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+#barre-outils input[type="checkbox"] {
+  cursor: pointer;
+  accent-color: #1a56db;
+}
+
+#btn-effacer {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  color: #e02424;
+  font-size: 12px;
+}
+
+#btn-effacer:hover {
+  background: #fff0f0;
+}
+
+/* ── Petit point coloré (réutilisé partout) ── */
+.point-couleur {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+/* ── Légende en bas à gauche ── */
+#legende {
+  position: absolute;
+  bottom: 30px;
+  left: 10px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  padding: 10px 14px;
+  font-size: 13px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legende-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #333;
+}
+
+/* ── Crédits en bas à droite ── */
+#credits {
+  position: absolute;
+  bottom: 30px;
+  right: 10px;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #555;
+  z-index: 1000;
+}
+
+/* ── Contrôles de zoom (repositionnés) ── */
+/* Par défaut OpenLayers les met en haut à gauche, on les met à droite */
+.ol-zoom {
+  top: 60px;
+  left: auto !important;
+  right: 10px;
+}
